@@ -218,6 +218,7 @@ main > .affix {
   font-size: 1.125rem;
   letter-spacing: unset;
   padding-top: 0;
+  letter-spacing: normal !important;
 }
 
 .affix ul li {
