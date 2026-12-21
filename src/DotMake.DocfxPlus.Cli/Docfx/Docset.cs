@@ -18,53 +18,52 @@ namespace DotMake.DocfxPlus.Cli.Docfx
 
             var configType = config.GetType();
 
+            /*
+            //Needs to be done in DotnetApiCatalog.ConvertConfig()
+            var getBuildConfig = AccessTools.PropertyGetter(configType, "build");
+            var buildConfig = getBuildConfig.Invoke(config, null);
+            if (buildConfig != null)
+            {
+                var buildConfigType = buildConfig.GetType();
+
+                var getOutput = AccessTools.PropertyGetter(buildConfigType, "Output");
+                var setOutput = AccessTools.PropertySetter(buildConfigType, "Output");
+
+                //Fix: Non-qualified Output should be relative to configDirectory
+                var output = getOutput.Invoke(buildConfig, null) as string;
+                if (!string.IsNullOrEmpty(output)
+                    && !Path.IsPathFullyQualified(output))
+                    output = Path.GetFullPath(output, configDirectory);
+
+                setOutput.Invoke(buildConfig, [output]);
+            }
+            */
+
             var getMetadataConfig = AccessTools.PropertyGetter(configType, "metadata");
             var metadataConfig = getMetadataConfig.Invoke(config, null) as IEnumerable<object>;
-            if (metadataConfig == null)
-                return;
-
-            foreach (var metadataItemConfig in metadataConfig)
+            if (metadataConfig != null)
             {
-                var metadataItemConfigType = metadataItemConfig.GetType();
-
-                var getCodeSourceBasePath = AccessTools.PropertyGetter(metadataItemConfigType, "CodeSourceBasePath");
-                var setCodeSourceBasePath = AccessTools.PropertySetter(metadataItemConfigType, "CodeSourceBasePath");
-
-                //Fix codeSourceBasePath should be relative to configDirectory
-                var codeSourceBasePath = getCodeSourceBasePath.Invoke(metadataItemConfig, null) as string;
-                if (string.IsNullOrWhiteSpace(codeSourceBasePath))
-                    codeSourceBasePath = configDirectory;
-                else if (!Path.IsPathFullyQualified(codeSourceBasePath))
+                foreach (var metadataItemConfig in metadataConfig)
                 {
-                    codeSourceBasePath = Path.GetFullPath(codeSourceBasePath, configDirectory);
+                    var metadataItemConfigType = metadataItemConfig.GetType();
+
+                    var getCodeSourceBasePath = AccessTools.PropertyGetter(metadataItemConfigType, "CodeSourceBasePath");
+                    var setCodeSourceBasePath = AccessTools.PropertySetter(metadataItemConfigType, "CodeSourceBasePath");
+
+                    //Fix: codeSourceBasePath should be relative to configDirectory
+                    var codeSourceBasePath = getCodeSourceBasePath.Invoke(metadataItemConfig, null) as string;
+                    if (string.IsNullOrWhiteSpace(codeSourceBasePath))
+                        codeSourceBasePath = configDirectory;
+                    else if (!Path.IsPathFullyQualified(codeSourceBasePath))
+                    {
+                        codeSourceBasePath = Path.GetFullPath(codeSourceBasePath, configDirectory);
+                    }
+
+                    setCodeSourceBasePath.Invoke(metadataItemConfig, [codeSourceBasePath]);
+
+                    CurrentConfig.TryAdd("CodeSourceBasePath", codeSourceBasePath);
                 }
-
-                setCodeSourceBasePath.Invoke(metadataItemConfig, [codeSourceBasePath]);
-               
-                CurrentConfig.TryAdd("CodeSourceBasePath", codeSourceBasePath);
             }
         }
-
-        /*
-        internal static void ConvertConfig(object configModel, string configDirectory, string outputDirectory)
-        {
-            var configModelType = configModel.GetType();
-            var getCodeSourceBasePath = AccessTools.PropertyGetter(configModelType, "CodeSourceBasePath");
-            var setCodeSourceBasePath = AccessTools.PropertySetter(configModelType, "CodeSourceBasePath");
-
-            //Fix codeSourceBasePath should be relative to configDirectory
-            var codeSourceBasePath = getCodeSourceBasePath.Invoke(configModel, null) as string;
-            if (string.IsNullOrWhiteSpace(codeSourceBasePath))
-                codeSourceBasePath = configDirectory;
-            else if (!Path.IsPathFullyQualified(codeSourceBasePath))
-            {
-                codeSourceBasePath = Path.GetFullPath(codeSourceBasePath, configDirectory);
-            }
-
-            setCodeSourceBasePath.Invoke(configModel, [codeSourceBasePath]);
-
-            CurrentConfig.Add("CodeSourceBasePath", codeSourceBasePath);
-        }
-        */
     }
 }

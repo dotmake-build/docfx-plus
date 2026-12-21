@@ -10,12 +10,14 @@ set "templatesToExtract=common default modern statictoc"
 set "modernTemplates=common default modern"
 :: inheritance: common -> default -> statictoc
 set "statictocTemplates=common default statictoc"
-set "destFolder=.\"
+set "destFolder=.\_original"
 
 dotnet tool update --global docfx
 
 :: Loop through and forcefully delete all internal subdirectories quietly
 for /D %%d in ("%destFolder%\*") do rmdir /S /Q "%%d"
+
+mkdir %destFolder%
 
 for %%t in (%templatesToExtract%) do (
 

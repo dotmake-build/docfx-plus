@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <Product>DotMake Docfx-Plus Cli</Product>
     <AssemblyName>docfx-plus</AssemblyName>
     <RollForward>Major</RollForward>
@@ -16,40 +16,20 @@
     <PackageTags>docfx plus plugin tool template Documentation API Metadata</PackageTags>
     <PackageReleaseNotes>
       <![CDATA[
-        - **Improved:** Write warning message to console when a markdown code snippet for a file,
-          returns empty content so that user ensures indicated region or line range actually exists in the file.
+        - **Improved:** Updated to `v2.82.0` of docfx which adds further support for .NET 10/11 target framework and C# 15 (e.g. union types).
+          `docfx-plus` CLI tool now requires .NET SDK 10.0 and later but it can still build docs for projects targeting older frameworks.
 
-        - **Improved:** Updated `DotMake.CommandLine` to `v3.7.0`.
-          Note that option short aliases for `docfx-plus convert` command are changed:
-          All are now single character e.g. `-d` and not `-dl` for `--docs-location`.
+        - **Improved:** Updated `DotMake.CommandLine` to `v3.8.0`.
 
-        - **Improved:** Some small visual perfections in the template.
+        - **Improved:** Updated `Lib.Harmony` to `v2.4.3` to fix errors on Linux lastest such as:
+          `System.DllNotFoundException: Unable to load shared library '/tmp/mm-exhelper.so.kWhhSw' or one of its dependencies.`
+          In a GitHub Actions Linux runner (like ubuntu-latest), this error almost always happens
+          because ubuntu-24.04 (which ubuntu-latest maps to) updated to glibc 2.39+ / newer kernels,
+          triggering either the missing libgcc_s.so.1 symbol or the executable stack restriction on MonoMod's mm-exhelper.so.
 
-        - **Improved:** Some improvements for `convert` command:
-          - Use relative href in `toc.yml` instead of href starting with `~/`.
-          - Use docfx favicon.ico even if SHFB project does not have one (SHFB templates always copies a default one to output).
-          - Replace `{@HelpFileVersion}` variable in `_appFooter` with empty string because it's irrelevant once we converted to docfx.
-          - Simplify written `docfx.json` when converting.
-
-        - **Improved:** Removed workaround:
-          > Fix URLs starting with app relative path `~/` for TOC.  
-          > This is because we can't use e.g. `./` for `href` in `toc.yml`; we get `CircularTocInclusion` error
-          > as it tries to load itself at `./toc.yml`.  
-          > This way, we can use `~/.` as a workaround in `toc.yml` (we want to use clean directory URL and avoid using `index.html`)
-
-          From now on, you should use `href: index.md` in `toc.yml` which was the regular way in docfx.
-          This is because `~/.` workaround was confusing and it was also wrong for other hrefs starting with `~/`.
-          Instead, we fix URLs according to online or offline mode automatically when generating docs.
-          For example, when `_enableOfflineMode` set to `true`, we always use `index.html` in TOC hrefs, logo url and redirection pages
-          (`redirect_url` metadata in markdown files) because directory links do not work when browsing offline html files.
-          When we are building for online mode (web server mode), we remove `index.html` and use `./`
-          to prevent canonical URL issues for search engines.
-          We also introduce a new theme property `_useDirsAsIndex`, which when set to `false`, can force to use `index.html`
-          even for online mode (if you don't care about nice online URLs).
-          For offline mode this is always set to `false` automatically.
-          
-        - **Improved:** Strong name sign the DLLs for NuGet package. Signing will be done only when `DotMake.snk` exists,
-          it's not committed to this repository.
+        - **Improved:** For `docfx-plus`, `docfx-plus build`, `docfx-plus metadata` commands,
+          if output path specified with `-o|--output` argument is not fully qualified, qualify it
+          with config file's base path rather then current executable's directory.
       ]]>
     </PackageReleaseNotes>
 
@@ -65,8 +45,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Lib.Harmony" Version="2.4.2" />
-    <PackageReference Include="DotMake.CommandLine" Version="3.7.0" />
+    <PackageReference Include="Lib.Harmony" Version="2.4.3" />
+    <PackageReference Include="DotMake.CommandLine" Version="3.8.0" />
     <PackageReference Include="ReverseMarkdown" Version="4.7.1" />
   </ItemGroup>
 
@@ -91,6 +71,11 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <Visible>False</Visible>
     </None>
+    <None Include="$(Pkgdocfx)\templates\**">
+      <Link>templates\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Visible>False</Visible>
+    </None>
 
     <!-- required as we are referencing docfx as dll, these are needed to prevent conflicts -->
     <PackageReference Include="Docfx.App" Version="$(DocfxVersion)">
@@ -102,7 +87,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="..\templates\**" Exclude="..\templates\_*\**">
+    <None Include="..\templates\*\**" Exclude="..\templates\_*\**">
       <Link>templates\%(RecursiveDir)%(Filename)%(Extension)</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

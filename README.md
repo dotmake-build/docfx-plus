@@ -6,13 +6,15 @@ A template and a tool for enhancing [DocFx](https://github.com/dotnet/docfx).
 
 This project includes two parts:
 
-- The `docfx-plus` **template** which extends DocFx's `modern` template to fix many UI problems and behaviors. 
-  It looks and feels more similar to Microsoft's Learn site.
+- The `docfx-plus template` which extends DocFx's `modern` template to fix many UI problems and behaviors. 
+  It looks and feels more similar to Microsoft's Learn site.  
+  Refer to [docfx-plus template features](https://dotmake.build/docfx-plus/articles/template-features.html) for more details.
 
-- The `docfx-plus` **tool** which is a wrapper around `docfx` tool, which at runtime patches the internals to fix some problems;
+- The `docfx-plus tool` which is a wrapper around `docfx` tool, which at runtime patches the internals to fix some problems;
   currently mainly for advanced support of XML Comments (xmldocs) `<code>` blocks.
   This wrapper is developed because these changes cannot be applied in the template (or in a plugin as it's too late for metadata (`.yml`) changes).
-  The tool can also convert/migrate your existing `SHFB` projects completely to `docfx` projects.
+  The tool can also convert/migrate your existing `SHFB` projects completely to `docfx` projects.  
+  Refer to [docfx-plus tool features](https://dotmake.build/docfx-plus/articles/tool-features.html) for more details.
 
 This project was mainly done for migrating our projects' docs from [SHFB (Sandcastle Help File Builder)](https://github.com/EWSoftware/SHFB) 
 which is still very stable but its theme and architecture was outdated.
@@ -42,7 +44,7 @@ dotnet tool update --global docfx-plus
 
 ### Prerequisites
 
-- .NET SDK 8.0 and later. The .NET CLI (`dotnet` command) is included with the [.NET SDK](https://learn.microsoft.com/en-us/dotnet/core/sdk).
+- .NET SDK 10.0 and later. The .NET CLI (`dotnet` command) is included with the [.NET SDK](https://learn.microsoft.com/en-us/dotnet/core/sdk).
 
 ## Usage
 
@@ -203,7 +205,7 @@ We provide some `.cmd` batch scripts in `build` folder for easier building:
 
 Output results can be found in `publish` folder, for example:
 ```console
-DotMake.DocfxPlus.Cli-net8.0
+DotMake.DocfxPlus.Cli-net10.0
 
 docfx-plus.3.6.0.nupkg
 

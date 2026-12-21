@@ -7,7 +7,7 @@ set publishFolder=..\publish
 set publishedCount=0
 
 for %%f in (
-  net8.0
+  net10.0
 ) do (
   setlocal EnableDelayedExpansion
   set outputFolder=%publishFolder%\%projectName%-%%f

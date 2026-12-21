@@ -11,8 +11,8 @@ if exist "%apiFolder%" rmdir /S /Q "%apiFolder%"
 if exist "%publishFolder%" rmdir /S /Q "%publishFolder%"
 if exist "%publishOfflineFolder%" rmdir /S /Q "%publishOfflineFolder%"
 
-dotnet tool update -g docfx-plus
-if %ERRORLEVEL% neq 0 goto :Exit
+::dotnet tool update -g docfx-plus
+::if %ERRORLEVEL% neq 0 goto :Exit
 
 docfx-plus %srcFolder%\docfx.json -o "%publishFolder%"
 if %ERRORLEVEL% neq 0 goto :Exit

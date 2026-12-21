@@ -14,7 +14,7 @@ dotnet tool update --global docfx-plus
 
 ## Prerequisites
 
-- .NET SDK 8.0 and later. The .NET CLI (`dotnet` command) is included with the [.NET SDK](https://learn.microsoft.com/en-us/dotnet/core/sdk).
+- .NET SDK 10.0 and later. The .NET CLI (`dotnet` command) is included with the [.NET SDK](https://learn.microsoft.com/en-us/dotnet/core/sdk).
 
 ## Usage
 
