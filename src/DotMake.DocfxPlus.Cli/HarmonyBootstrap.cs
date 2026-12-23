@@ -8,8 +8,11 @@ namespace DotMake.DocfxPlus.Cli
         //[ModuleInitializer]
         public static void Init()
         {
+            //Harmony.DEBUG = true;
+
             var harmony = new Harmony("build.dotmake.docfxpatch");
-            harmony.PatchAll(); // Applies all [HarmonyPatch] classes in your assembly
+            //harmony.PatchAll(); // Applies all [HarmonyPatch] classes in your assembly
+            harmony.PatchAll(typeof(HarmonyBootstrap).Assembly);
         }
     }
 }

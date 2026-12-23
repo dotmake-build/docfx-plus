@@ -25,7 +25,7 @@
   </Target>
   -->
 
-  <Target Name="CleanCopiedOutputFiles" AfterTargets="Clean">
+  <Target Name="CleanCopiedOutputFiles" AfterTargets="Clean" Condition="'$(OutDir)' != '' And Exists('$(OutDir)')">
     <ItemGroup>
       <!-- Target the templates folder sitting inside your active bin configuration folder -->
       <FilesToDelete Include="$(OutDir)**\*" />

@@ -10,7 +10,8 @@ namespace DotMake.DocfxPlus.Plugin
         public static void Init()
         {
             var harmony = new Harmony("build.dotmake.docfxpluginpatch");
-            harmony.PatchAll(); // Applies all [HarmonyPatch] classes in your assembly
+            //harmony.PatchAll(); // Applies all [HarmonyPatch] classes in your assembly
+            harmony.PatchAll(typeof(HarmonyBootstrap).Assembly);
         }
     }
 }

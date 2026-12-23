@@ -2,14 +2,19 @@
 
   <PropertyGroup>
     <!-- https://learn.microsoft.com/en-us/dotnet/core/project-sdk/msbuild-props#generateassemblyinfo -->
-    <VersionPrefix>3.7.0</VersionPrefix>
+    <VersionPrefix>3.8.0</VersionPrefix>
+
     <DocfxVersion>2.82.0</DocfxVersion>
+    <!--Using custom-built .nupkg (in src\lib folder) with net11 fixes (compiled with MonoMod 1.4.0-daily.26.12.22.640.1 to fix) -->
+    <HarmonyVersion>3.0.0-rc.11.2</HarmonyVersion>
+
     <Product>DotMake Docfx-Plus</Product>
     <Company>DotMake</Company>
     <!-- Copyright is also used for NuGet metadata -->
     <CopyrightYears>2025</CopyrightYears>
     <CopyrightYears Condition="'$([System.DateTime]::Now.Year)' > 2025">2025-$([System.DateTime]::Now.Year)</CopyrightYears>
     <Copyright>Copyright © $(CopyrightYears) $(Company)</Copyright>
+
     <!-- Embed .pdb to .dll so it's automatically available in NuGet package -->
     <DebugType>Embedded</DebugType>
     <RepositoryRootPath>$(ProjectDir)..\..\</RepositoryRootPath>

@@ -9,12 +9,12 @@
   <ItemGroup>
     <PackageReference Include="Docfx.Plugins" Version="$(DocfxVersion)" />
     <PackageReference Include="System.Composition" Version="10.0.3" />
-    <PackageReference Include="Lib.Harmony" Version="2.4.3" GeneratePathProperty="true" />
+    <PackageReference Include="Lib.Harmony" Version="$(HarmonyVersion)" GeneratePathProperty="true" />
   </ItemGroup>
 
-  <Target Name="CopySinglePackageDll" AfterTargets="Build">
+  <Target Name="CopySinglePackageDll" AfterTargets="Build" Condition="'$(TargetFramework)' != ''">
     <Copy
-      SourceFiles="$(PkgLib_Harmony)\lib\net10.0\0Harmony.dll"
+      SourceFiles="$(PkgLib_Harmony)\lib\$(TargetFramework)\0Harmony.dll"
       DestinationFolder="$(TargetDir)"
       SkipUnchangedFiles="true" />
   </Target>

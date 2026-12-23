@@ -6,10 +6,10 @@
   "compilationOptions": {},
   "targets": {
     ".NETCoreApp,Version=v10.0": {
-      "DotMake.DocfxPlus.Plugin/3.7.0": {
+      "DotMake.DocfxPlus.Plugin/3.8.0": {
         "dependencies": {
           "Docfx.Plugins": "2.82.0",
-          "Lib.Harmony": "2.4.3",
+          "Lib.Harmony": "3.0.0-rc.11.2",
           "System.Composition": "10.0.3"
         },
         "runtime": {
@@ -28,11 +28,11 @@
           }
         }
       },
-      "Lib.Harmony/2.4.3": {
+      "Lib.Harmony/3.0.0-rc.11.2": {
         "runtime": {
           "lib/net10.0/0Harmony.dll": {
-            "assemblyVersion": "2.4.3.0",
-            "fileVersion": "2.4.3.0",
+            "assemblyVersion": "3.0.0.0",
+            "fileVersion": "3.0.0.0",
             "localPath": "0Harmony.dll"
           }
         }
@@ -114,7 +114,7 @@
     }
   },
   "libraries": {
-    "DotMake.DocfxPlus.Plugin/3.7.0": {
+    "DotMake.DocfxPlus.Plugin/3.8.0": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
@@ -126,12 +126,12 @@
       "path": "docfx.plugins/2.82.0",
       "hashPath": "docfx.plugins.2.82.0.nupkg.sha512"
     },
-    "Lib.Harmony/2.4.3": {
+    "Lib.Harmony/3.0.0-rc.11.2": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-dxBbWOlFdzJNGIlkf3Q5/QdTZFzt2uPYCAfGA12D5HW6uBX+tiT0rVUW0upYI6Nlj2rfkHcO6jyoiNcoEpxCTw==",
-      "path": "lib.harmony/2.4.3",
-      "hashPath": "lib.harmony.2.4.3.nupkg.sha512"
+      "sha512": "sha512-VcbPMoiN86ViIu6K1qPArMFPyLBSDcwQOxv+cSyy23eJWToK0uOLVZWZdvgi/iyiynFVSNQeObZqk0J+wLBLhQ==",
+      "path": "lib.harmony/3.0.0-rc.11.2",
+      "hashPath": "lib.harmony.3.0.0-rc.11.2.nupkg.sha512"
     },
     "Newtonsoft.Json/13.0.4": {
       "type": "package",

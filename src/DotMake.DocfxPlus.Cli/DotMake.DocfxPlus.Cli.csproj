@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
     <Product>DotMake Docfx-Plus Cli</Product>
     <AssemblyName>docfx-plus</AssemblyName>
     <RollForward>Major</RollForward>
@@ -16,20 +16,12 @@
     <PackageTags>docfx plus plugin tool template Documentation API Metadata</PackageTags>
     <PackageReleaseNotes>
       <![CDATA[
-        - **Improved:** Updated to `v2.82.0` of docfx which adds further support for .NET 10/11 target framework and C# 15 (e.g. union types).
-          `docfx-plus` CLI tool now requires .NET SDK 10.0 and later but it can still build docs for projects targeting older frameworks.
-
-        - **Improved:** Updated `DotMake.CommandLine` to `v3.8.0`.
-
-        - **Improved:** Updated `Lib.Harmony` to `v2.4.3` to fix errors on Linux lastest such as:
-          `System.DllNotFoundException: Unable to load shared library '/tmp/mm-exhelper.so.kWhhSw' or one of its dependencies.`
-          In a GitHub Actions Linux runner (like ubuntu-latest), this error almost always happens
-          because ubuntu-24.04 (which ubuntu-latest maps to) updated to glibc 2.39+ / newer kernels,
-          triggering either the missing libgcc_s.so.1 symbol or the executable stack restriction on MonoMod's mm-exhelper.so.
-
-        - **Improved:** For `docfx-plus`, `docfx-plus build`, `docfx-plus metadata` commands,
-          if output path specified with `-o|--output` argument is not fully qualified, qualify it
-          with config file's base path rather then current executable's directory.
+        - **Fixed:** Previous release still failed for building metadata for C# 15 projects (e.g. union types):
+          We only included `net10.0` target in previous nuget package, it seems we also needed to include separate `net11.0` target
+          as original docfx 2.82.0 does so that net11 C# compiler is invoked.
+          In addition we needed to use custom-built Lib.Harmony .nupkg (v3.0.0-rc.11.2 in `src\lib` folder) for fixing net11 DLL patching errors
+          (compiled with MonoMod 1.4.0-daily.26.12.22.640.1 to fix).
+          Also kept one shared template directory instead of a copy for each tool framework in package (like docfx does to reduce .nupkg size).
       ]]>
     </PackageReleaseNotes>
 
@@ -45,8 +37,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Lib.Harmony" Version="2.4.3" />
     <PackageReference Include="DotMake.CommandLine" Version="3.8.0" />
+    <PackageReference Include="Lib.Harmony" Version="$(HarmonyVersion)" />
     <PackageReference Include="ReverseMarkdown" Version="4.7.1" />
   </ItemGroup>
 
@@ -100,4 +92,28 @@
       <Content Remove="@(Content)" Condition="'%(Content.NuGetPackageId)' == 'Microsoft.Playwright'" />
     </ItemGroup>
   </Target>
+
+  <!-- Keep one shared template directory instead of a copy for each tool framework. -->
+  <Target Name="RewriteDocfxTemplateFiles" AfterTargets="PackTool">
+    <PropertyGroup>
+      <DocfxTemplateSourceTargetFramework>$(TargetFrameworks.Split(";")[0])</DocfxTemplateSourceTargetFramework>
+    </PropertyGroup>
+    <ItemGroup>
+      <!-- Match source paths: the SDK may split the destination between PackagePath and RecursiveDir. -->
+      <_DocfxTemplateFiles Include="$(PublishDir)templates/**/*" />
+      <TfmSpecificPackageFile Remove="@(_DocfxTemplateFiles)" MatchOnMetadata="FullPath" MatchOnMetadataOptions="PathLike" />
+    </ItemGroup>
+    <Error Condition="'@(_DocfxTemplateFiles)' == ''" Text="No templates found to package. Run npm run build in the templates directory first." />
+    <ItemGroup Condition="'$(TargetFramework)' == '$(DocfxTemplateSourceTargetFramework)'">
+      <TfmSpecificPackageFile Include="@(_DocfxTemplateFiles)" PackagePath="templates/" />
+    </ItemGroup>
+  </Target>
+
+  <!--
+    Mimic Docfx setting tool mode when packed so that it can find one shared template directory in the package
+    Tool packing also runs Publish targets; normal publishing must keep using adjacent templates.
+  -->
+  <ItemGroup Condition="'$(_IsPacking)' == 'true'">
+    <RuntimeHostConfigurationOption Include="Docfx.DotnetToolMode" Value="true" />
+  </ItemGroup>
 </Project>

@@ -206,8 +206,9 @@ We provide some `.cmd` batch scripts in `build` folder for easier building:
 Output results can be found in `publish` folder, for example:
 ```console
 DotMake.DocfxPlus.Cli-net10.0
+DotMake.DocfxPlus.Cli-net11.0
 
-docfx-plus.3.6.0.nupkg
+docfx-plus.3.8.0.nupkg
 
 Docs-WebSite
 Docs-Offline
